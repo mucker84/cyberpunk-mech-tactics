@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NEON HEX — Cyberpunk Mech Tactics</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="top-bar">
+      <div class="brand">
+        <span>◈ NEON HEX</span>
+        <span id="turnPill" class="turn-pill blue">Tah 1 · MODRÝ</span>
+      </div>
+      <div class="scores">
+        <span class="score-blue">MODRÝ: <span id="scoreBlue">0</span>/6</span>
+        <span style="color: var(--muted)">|</span>
+        <span class="score-red">ČERVENÝ: <span id="scoreRed">0</span>/6</span>
+      </div>
+      <div class="top-controls">
+        <span id="netBadge" class="net-badge">Solo vs. AI</span>
+        <button id="muteBtn" class="btn-small" title="Zvuk">🔊</button>
+        <button id="menuBtn" class="btn-small">Lobby</button>
+      </div>
+    </header>
+
+    <main class="arena-wrap">
+      <canvas id="gameCanvas"></canvas>
+      <div id="previewBanner" class="preview-banner hidden"></div>
+      <aside id="logBox" class="log-box" aria-label="Záznam bitvy"></aside>
+    </main>
+
+    <footer class="bottom-dock">
+      <div class="unit-card">
+        <div id="unitTitle" class="unit-title">Vyber svého mecha</div>
+        <div id="unitStats" class="unit-stats">Klikni na modrou jednotku na mapě</div>
+      </div>
+      <div id="abilitiesBar" class="abilities-bar"></div>
+      <button id="endTurnBtn" class="end-turn-btn">UKONČIT TAH</button>
+    </footer>
+  </div>
+
+  <!-- Lobby / Mode Selection Modal -->
+  <div id="lobbyModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h2>◈ NEON HEX: MECH TACTICS</h2>
+      <p class="modal-sub">
+        Ovládni 3 datové uzly (6 Data bodů) nebo znič nepřátelské mechy. Výška dává +25 % DMG, bariéry kryjí -30 % DMG.
+      </p>
+      <div class="mode-grid">
+        <button id="btnSolo" class="mode-btn">
+          <strong>🤖 Solo vs. AI</strong>
+          <span>Okamžitá bitva proti chytré taktické AI (modrý tým vs. červený).</span>
+        </button>
+        <button id="btnHotseat" class="mode-btn">
+          <strong>⚔️ Lokální 1v1 (Hot-Seat)</strong>
+          <span>Dva hráči na jednom zařízení — střídání tahů modrý / červený.</span>
+        </button>
+      </div>
+
+      <div class="online-box">
+        <strong style="font-size: 14px; color: var(--cyan)">🌐 Online 1v1 (Místnost)</strong>
+        <div class="online-row">
+          <button id="btnCreateRoom" class="primary-btn">Založit místnost</button>
+          <input id="roomCodeInput" class="room-input" maxlength="6" placeholder="KÓD (např. A7X2)" />
+          <button id="btnJoinRoom" class="btn-small" style="padding: 9px 14px">Připojit</button>
+        </div>
+        <div id="roomStatus" class="room-status"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Victory Modal -->
+  <div id="victoryModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="text-align: center">
+      <h2 id="victoryTitle">VÍTĚZSTVÍ</h2>
+      <p id="victoryReason" class="modal-sub"></p>
+      <button id="btnRematch" class="primary-btn" style="padding: 10px 22px">Zpět do Lobby / Nová hra</button>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

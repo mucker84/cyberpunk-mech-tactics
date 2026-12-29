@@ -1,0 +1,58 @@
+{
+  "aegis": {
+    "id": "aegis",
+    "name": "AEGIS-7",
+    "role": "Těžký štítový mech",
+    "maxHp": 130,
+    "maxShield": 40,
+    "startShield": 20,
+    "moveRange": 2,
+    "maxAp": 2,
+    "flying": false,
+    "abilities": ["autocannon", "aegis_dome", "hack_node"],
+    "shape": "heavy",
+    "scale": 1.1
+  },
+  "arachnid": {
+    "id": "arachnid",
+    "name": "ARACHNID-X",
+    "role": "Pavoučí dělostřelectvo",
+    "maxHp": 95,
+    "maxShield": 20,
+    "startShield": 0,
+    "moveRange": 2,
+    "maxAp": 2,
+    "flying": false,
+    "abilities": ["arc_mortar", "suppress_burst", "hack_node"],
+    "shape": "spider",
+    "scale": 1.05
+  },
+  "spectre": {
+    "id": "spectre",
+    "name": "SPECTRE-9",
+    "role": "Průzkumný odstřelovač",
+    "maxHp": 85,
+    "maxShield": 25,
+    "startShield": 10,
+    "moveRange": 4,
+    "maxAp": 2,
+    "flying": false,
+    "abilities": ["rail_laser", "phase_dash", "hack_node"],
+    "shape": "recon",
+    "scale": 0.96
+  },
+  "vector": {
+    "id": "vector",
+    "name": "VECTOR-D",
+    "role": "Kybernetický dron",
+    "maxHp": 70,
+    "maxShield": 30,
+    "startShield": 20,
+    "moveRange": 4,
+    "maxAp": 2,
+    "flying": true,
+    "abilities": ["pulse_blaster", "emp_disrupt", "remote_hack"],
+    "shape": "drone",
+    "scale": 0.85
+  }
+}
